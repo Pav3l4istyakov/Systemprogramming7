@@ -6,12 +6,13 @@
         xmlns:local="clr-namespace:WpfSystemprogramming_7"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
-    <Grid Margin="10">
+    <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <ListBox Name="LogListBox" Grid.Row="0" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" />
+        <ListBox Name="LogListBox" Grid.Row="0"/>
         <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="5">
             <Button Content="Запустить задачи" Click="StartTasks_Click" Margin="5"/>
             <Button Content="Очистить файл" Click="ClearFile_Click" Margin="5"/>

@@ -17,14 +17,14 @@ namespace WpfSystemprogramming_7
     /// </summary>
     public partial class MainWindow : Window
     {
-        private readonly SemaphoreSlim _semaphore = new SemaphoreSlim(3, 3);
-        private readonly ReaderWriterLockSlim _rwLock = new ReaderWriterLockSlim();
+        private SemaphoreSlim Semaphore = new SemaphoreSlim(3, 3);
+        private ReaderWriterLockSlim Lock = new ReaderWriterLockSlim();
 
-        private const string FileName = "Operation.txt";
+        private  string FileName = "Operations.txt";
         public MainWindow()
         {
             InitializeComponent();
-            this.DataContext = this;
+            
         }
 
         private void StartTasks_Click(object sender, RoutedEventArgs e)
@@ -32,43 +32,43 @@ namespace WpfSystemprogramming_7
             
             for (int i = 1; i <= 5; i++)
             {
-                var taskNumber = i;
-                var thread = new Thread(() => AccessFile(taskNumber));
-                thread.Start();
+                var TaskNumber = i;
+                var Thread = new Thread(() => AccessFile(TaskNumber));
+                Thread.Start();
             }
         }
-        private void AccessFile(int taskNumber)
+        private void AccessFile(int TaskNumber)
         {
             
-            _semaphore.Wait();
+            Semaphore.Wait();
 
             try
             {
                 
-                _rwLock.EnterWriteLock();
+                Lock.EnterWriteLock();
 
                 try
                 {
                     
                     Thread.Sleep(2000);
-                    File.AppendAllLines(FileName, new[] { $"Task {taskNumber}: {DateTime.Now}" });
-                    SendLogMessage($"Задача {taskNumber} записала данные в файл");
+                    File.AppendAllLines(FileName, new[] { $"Задача: {TaskNumber}" });
+                    SendLogMessage($"Задача {TaskNumber} записала данные в файл");
                 }
                 finally
                 {
-                    _rwLock.ExitWriteLock();
+                    Lock.ExitWriteLock();
                 }
             }
             finally
             {
-                _semaphore.Release();
+                Semaphore.Release();
             }
         }
 
         
         private void ClearFile_Click(object sender, RoutedEventArgs e)
         {
-            _rwLock.EnterWriteLock();
+            Lock.EnterWriteLock();
             try
             {
                 File.Delete(FileName);
@@ -76,7 +76,7 @@ namespace WpfSystemprogramming_7
             }
             finally
             {
-                _rwLock.ExitWriteLock();
+                Lock.ExitWriteLock();
             }
         }
 
